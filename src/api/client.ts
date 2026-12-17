@@ -11,6 +11,14 @@ import {
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ?? '';
 
+function hasBackendEndpoint(): boolean {
+  if (API_BASE) return true;
+  if (typeof window === 'undefined') return false;
+  const { protocol, hostname } = window.location;
+  // Use relative /api Vite proxy only when running on local HTTP dev servers
+  return protocol === 'http:' && (hostname === '127.0.0.1' || hostname === 'localhost');
+}
+
 function apiUrl(path: string): string {
   return `${API_BASE}${path}`;
 }
@@ -31,6 +39,7 @@ export interface BootstrapResponse {
 }
 
 export async function fetchBootstrap(): Promise<BootstrapResponse | null> {
+  if (!hasBackendEndpoint()) return null;
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), 1600);
   try {
@@ -48,6 +57,7 @@ export async function syncSection(
   section: 'beds' | 'tasks' | 'location' | 'devices' | 'posts' | 'savedPosts',
   payload: unknown,
 ): Promise<boolean> {
+  if (!hasBackendEndpoint()) return false;
   try {
     const resp = await fetch(apiUrl(`/api/state/${section}`), {
       method: 'PUT',
@@ -67,6 +77,7 @@ export async function analyzePlantViaBackend(input: {
   notes: string;
   file?: File | null;
 }): Promise<DoctorDiagnosis | null> {
+  if (!hasBackendEndpoint()) return null;
   try {
     const form = new FormData();
     form.append('plant_name', input.plantName);
@@ -89,6 +100,7 @@ export async function analyzePlantViaBackend(input: {
 }
 
 export async function clearDoctorHistoryViaBackend(): Promise<void> {
+  if (!hasBackendEndpoint()) return;
   try {
     await fetch(apiUrl('/api/plant-doctor/history'), { method: 'DELETE' });
   } catch {
@@ -101,6 +113,7 @@ export async function fetchWeatherViaBackend(
   climate: ClimateKey,
   coords?: { lat: number; lon: number },
 ): Promise<{ simulated: boolean; days: WeatherDay[] } | null> {
+  if (!hasBackendEndpoint()) return null;
   try {
     const params = new URLSearchParams({ city, climate });
     if (coords) {
@@ -117,6 +130,7 @@ export async function fetchWeatherViaBackend(
 }
 
 export async function logDeviceDripViaBackend(zoneId: string, moisturePct: number, active: boolean): Promise<void> {
+  if (!hasBackendEndpoint()) return;
   try {
     await fetch(apiUrl(`/api/devices/${encodeURIComponent(zoneId)}/drip`), {
       method: 'POST',

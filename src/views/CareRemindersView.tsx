@@ -112,7 +112,7 @@ export function CareRemindersView({ tasks, beds, forecast, onUpdateTasks }: Care
         ))}
       </section>
 
-      <div className="grid-2" style={{ gridTemplateColumns: 'minmax(0, 1.4fr) minmax(0, 1fr)', alignItems: 'start' }}>
+      <div className="grid-split">
         {/* Task List */}
         <section className="card stack-md" aria-label="Care task list">
           <div className="row-between" style={{ flexWrap: 'wrap', gap: 10 }}>

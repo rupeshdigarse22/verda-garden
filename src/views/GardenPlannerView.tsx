@@ -281,7 +281,7 @@ export function GardenPlannerView({ beds, onUpdateBeds, onSelectPlant }: GardenP
       </div>
 
       {activeBed && activeTab === 'layout' && (
-        <div className="grid-2" style={{ gridTemplateColumns: 'minmax(0, 1.35fr) minmax(0, 1fr)', alignItems: 'start' }}>
+        <div className="grid-split">
           {/* Visual Garden Bed Grid */}
           <section className="card stack-md" aria-label="Interactive garden bed layout">
             <div className="row-between" style={{ flexWrap: 'wrap' }}>
@@ -359,7 +359,7 @@ export function GardenPlannerView({ beds, onUpdateBeds, onSelectPlant }: GardenP
 
           {/* Plant Palette */}
           <section className="card stack-md" aria-label="Plant palette">
-            <div className="row-between">
+            <div className="row-between" style={{ flexWrap: 'wrap' }}>
               <div>
                 <h2 className="section-title">Plant Palette</h2>
                 <div style={{ fontSize: '0.84rem', color: 'var(--ink-muted)' }}>
@@ -399,6 +399,7 @@ export function GardenPlannerView({ beds, onUpdateBeds, onSelectPlant }: GardenP
                       display: 'flex',
                       alignItems: 'center',
                       gap: 8,
+                      minWidth: 0,
                       padding: '8px 10px',
                       borderRadius: 'var(--radius-sm)',
                       border: isSelected ? '2px solid var(--green-800)' : '1px solid var(--border-subtle)',
