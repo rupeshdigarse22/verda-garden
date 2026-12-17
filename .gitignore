@@ -1,0 +1,10 @@
+# Dependencies & environment
+node_modules/
+.env
+.env.local
+backend/.env
+backend/.venv/
+backend/__pycache__/
+backend/*.db
+dist/
+*.apk

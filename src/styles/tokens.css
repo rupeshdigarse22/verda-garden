@@ -1,0 +1,56 @@
+/* Verda — Calm Botanical Design Tokens */
+
+:root {
+  /* Palette: Sunlit parchment, botanical greens, terracotta, warm stone */
+  --bg-canvas: #f6f4ee;
+  --bg-surface: #fffefa;
+  --bg-subtle: #ece9df;
+  --bg-sage-tint: #e7efe8;
+  --bg-amber-tint: #fbf3e2;
+  --bg-sky-tint: #e9f2f7;
+  --bg-terra-tint: #faece7;
+
+  --ink-primary: #18241c;
+  --ink-secondary: #435449;
+  --ink-muted: #617267;
+  --ink-on-accent: #ffffff;
+
+  --green-900: #163a28;
+  --green-800: #1e4d35;
+  --green-700: #2a6648;
+  --green-600: #387d5a;
+  --green-200: #c5dccb;
+  --green-100: #e3efe5;
+
+  --terra-600: #b25536;
+  --terra-100: #f9e8e2;
+
+  --amber-700: #996210;
+  --amber-500: #c8861c;
+  --amber-100: #f9efd9;
+
+  --sky-700: #1f5c7e;
+  --sky-100: #e4f1f8;
+
+  --border-subtle: #dcd7ca;
+  --border-strong: #c2bba9;
+
+  /* Typography */
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+
+  /* Radii & Elevation */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(24, 36, 28, 0.05);
+  --shadow-md: 0 6px 20px rgba(24, 36, 28, 0.07);
+  --shadow-lg: 0 14px 36px rgba(24, 36, 28, 0.12);
+
+  /* Spacing & Layout */
+  --sidebar-width: 256px;
+  --focus-ring: 0 0 0 3px rgba(42, 102, 72, 0.38);
+  --transition-fast: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}

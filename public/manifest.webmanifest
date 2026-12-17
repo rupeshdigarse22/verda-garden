@@ -1,0 +1,18 @@
+{
+  "name": "Verda — AI Gardening Companion",
+  "short_name": "Verda",
+  "description": "Plan garden beds, choose seasonal crops, track care reminders, and inspect plant symptoms.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f4ee",
+  "theme_color": "#1e4d35",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

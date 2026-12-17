@@ -1,0 +1,7 @@
+fastapi>=0.115.0
+uvicorn>=0.32.0
+python-multipart>=0.0.12
+httpx>=0.27.2
+pillow>=11.0.0
+# Optional for PostgreSQL production database:
+# psycopg[binary]>=3.2.0
