@@ -16,6 +16,8 @@ body {
   font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
 }
 
 img,
@@ -665,7 +667,7 @@ h4 {
   }
 
   .topbar {
-    padding: 10px 16px;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
     flex-wrap: wrap;
     row-gap: 8px;
   }

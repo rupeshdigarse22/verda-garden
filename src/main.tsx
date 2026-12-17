@@ -5,7 +5,7 @@ import App from './App';
 
 if ('serviceWorker' in navigator && import.meta.env.PROD && window.location.protocol !== 'capacitor:') {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
       // Ignore service worker registration failures in restricted environments
     });
   });
